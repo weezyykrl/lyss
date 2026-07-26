@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title> lyss. </title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+
+<div class="polaroids">
+
+    <div class="polaroid p1">
+        <img src="lyss2.jpg.jpg">
+    </div>
+
+    <div class="polaroid p2">
+        <img src="lyss1.jpg.jpg">
+    </div>
+
+</div>
+
+
+
+<div class="card">
+
+<div class="progress">
+
+<div id="progress"></div>
+
+</div>
+
+<div id="quiz">
+
+
+<p id="question">
+
+tenho um quiz rapidinho pra você...
+
+</p>
+
+<div id="answers">
+
+<button onclick="startQuiz()">
+
+Começar
+
+</button>
+
+</div>
+
+</div>
+
+<div id="pedido" style="display:none;">
+
+<h2>na verdade...</h2>
+
+<p>esse nunca foi um quiz.</p>
+
+<br>
+
+<p>era só uma desculpa pra te trazer até aqui.</p>
+
+<br>
+
+<h1 class="lyss">
+
+lyss
+
+</h1>
+
+<h2>
+
+quer namorar comigo?
+
+</h2>
+
+<div class="buttons">
+
+<button class="yes" onclick="accept()">
+
+ SIMMM MEU BEBE LINDO
+
+</button>
+
+<button
+class="no"
+id="no"
+onmouseover="runAway()">
+
+NÃOOO TE ODEIO
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const perguntas=[
+
+{
+
+pergunta:"qual é o seu nome?",
+
+respostas:[
+
+"LYSSSSS",
+
+"julia",
+
+"sofia",
+
+"maria"
+
+]
+
+},
+
+{
+
+pergunta:"qual é sua cor favorita?",
+
+respostas:[
+
+"azul",
+
+"rosa",
+
+"roxo",
+
+"vermelho"
+
+]
+
+},
+
+{
+
+pergunta:"quem é a garota mais linda desse quiz?",
+
+respostas:[
+
+"lyss",
+
+"lyss",
+
+"lyss",
+
+"lyss"
+
+]
+
+},
+
+{
+
+pergunta:"quem consegue deixar meu dia muito melhor só por existir?",
+
+respostas:[
+
+"você ",
+
+"você",
+
+"você",
+
+"você"
+
+]
+
+},
+
+{
+
+pergunta:"preparada para a última pergunta?",
+
+respostas:[
+
+"continuar"
+
+]
+
+}
+
+];
+
+let atual=-1;
+
+function startQuiz(){
+
+atual=0;
+
+mostrarPergunta();
+
+}
+
+function mostrarPergunta(){
+
+progress.style.width=((atual)/perguntas.length)*100+"%";
+
+question.innerHTML=perguntas[atual].pergunta;
+
+answers.innerHTML="";
+
+perguntas[atual].respostas.forEach(texto=>{
+
+let botao=document.createElement("button");
+
+botao.innerHTML=texto;
+
+botao.onclick=proxima;
+
+answers.appendChild(botao);
+
+});
+
+}
+
+function proxima(){
+
+atual++;
+
+if(atual>=perguntas.length){
+
+progress.style.width="100%";
+
+quiz.style.display="none";
+
+pedido.style.display="block";
+
+return;
+
+}
+
+mostrarPergunta();
+
+}
+
+function runAway(){
+
+let b=document.getElementById("no");
+
+b.style.position="fixed";
+
+b.style.left=Math.random()*(window.innerWidth-150)+"px";
+
+b.style.top=Math.random()*(window.innerHeight-60)+"px";
+
+}
+
+function accept(){
+
+
+    document.body.innerHTML=`
+
+    <div class="final">
+
+        <h1>owwntt</h1>
+
+        <h2>
+        você aceitou...
+        </h2>
+
+        <p>
+        eu nem consigo explicar o quanto isso me faz feliz.
+        </p>
+
+        <br>
+
+        <p>
+        obrigado por confiar em mim e por me dar a chance de viver tudo isso ao seu lado.
+        </p>
+
+        <br>
+
+        <p>
+        espero que esse seja só o começo de muitos momentos, muitas risadas, muitos abraços e muitas lembranças juntos.
+        </p>
+
+        <br>
+
+        <h2>
+        eu te amo muito, minha bonequinha.
+        </h2>
+    
+    </div>
+
+    `;
+
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(135deg,#b7d8ff,#9dcaff,#82b9ff);
+}
+
+.card{
+    width:650px;
+    max-width:90%;
+    background:rgba(255,255,255,.18);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:25px;
+    padding:40px;
+    text-align:center;
+    color:white;
+    box-shadow:0 15px 45px rgba(0,0,0,.2);
+    position:relative;
+    z-index:2;
+}
+
+.progress{
+    width:100%;
+    height:10px;
+    background:rgba(255,255,255,.25);
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:30px;
+}
+
+#progress{
+    width:0%;
+    height:100%;
+    background:white;
+    transition:.3s;
+}
+
+h1{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+h2{
+    font-weight:500;
+    margin-bottom:15px;
+}
+
+#question{
+    min-height:80px;
+    font-size:20px;
+    margin-bottom:25px;
+}
+
+#answers{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+button{
+    border:none;
+    padding:14px;
+    border-radius:12px;
+    font-size:17px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+.yes{
+    background:#2d7cff;
+    color:white;
+}
+
+.no{
+    background:white;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:25px;
+}
+
+.polaroids{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+}
+
+.polaroid{
+    position:absolute;
+    background:white;
+    padding:10px 10px 35px;
+    border-radius:6px;
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+
+.polaroid img{
+    width:180px;
+    display:block;
+    border-radius:4px;
+}
+
+.p1{
+    top:40px;
+    left:50px;
+    transform:rotate(-8deg);
+}
+
+.p2{
+    bottom:40px;
+    right:50px;
+    transform:rotate(8deg);
+}
+
+.lyss{
+    font-size:48px;
+    margin:15px 0;
+}
+
+.final{
+    width:100%;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+    background:linear-gradient(135deg,#b7d8ff,#9dcaff,#82b9ff);
+}
+
+.final h1{
+    font-size:90px;
+}
+
+.final h2{
+    font-size:36px;
+    margin:20px 0;
+}
+
+.final p{
+    font-size:20px;
+}
+
+@media(max-width:900px){
+
+    .polaroid{
+        display:none;
+    }
+
+    .card{
+        width:92%;
+        padding:30px;
+    }
+
+    h1{
+        font-size:32px;
+    }
+
+}
